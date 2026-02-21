@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подземелье | Андертейл</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <main class="container">
+        <header>
+            <h1 class="title">
+                <span class="determination">UNDERTALE</span>
+            </h1>
+            <p class="subtitle">Добро пожаловать в Подземелье. Твоя решительность — твоё оружие.</p>
+        </header>
+
+        <section class="soul-section">
+            <div class="soul-container" id="soulContainer">
+                <div class="soul" id="soul"></div>
+            </div>
+            <p class="soul-text" id="soulText">Твоя душа</p>
+            <div class="soul-controls">
+                <button class="soul-btn" data-color="#FF5646">💙 Честность</button>
+                <button class="soul-btn" data-color="#48A0FF">💚 Доброта</button>
+                <button class="soul-btn" data-color="#FFE45C">💛 Справедливость</button>
+                <button class="soul-btn" data-color="#48FFA0">💚 Милосердие</button>
+                <button class="soul-btn" data-color="#FF8A5C">🧡 Храбрость</button>
+                <button class="soul-btn" data-color="#C85CFF">💜 Настойчивость</button>
+                <button class="soul-btn" data-color="#FFE45C" id="resetSoul">❤️ Решительность</button>
+            </div>
+        </section>
+
+        <section class="characters">
+            <h2>Главные герои</h2>
+            <div class="character-grid" id="characterGrid">
+                <!-- Карточки будут заполняться через JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Просто фанатский сайт. Все права принадлежат Тоби Фоксу.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

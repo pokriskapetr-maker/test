@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #0a0c0f;
+    color: #fff;
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Анимированные частицы (пыльца) */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particles span {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: float 10s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    50% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Шапка */
+.title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2.5rem;
+    margin: 30px 0 10px;
+    text-shadow: 4px 4px 0 #ff4488, 8px 8px 0 #4466ff;
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+    0%, 100% { transform: skew(0deg, 0deg); }
+    95% { transform: skew(5deg, -2deg); text-shadow: 2px 2px 0 #ff4488, -2px -2px 0 #4466ff; }
+    96% { transform: skew(-5deg, 2deg); text-shadow: -2px -2px 0 #ff4488, 2px 2px 0 #4466ff; }
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* Секция души */
+.soul-section {
+    background: rgba(20, 20, 30, 0.7);
+    border: 2px solid #ff4488;
+    border-radius: 30px;
+    padding: 30px;
+    margin: 40px 0;
+    box-shadow: 0 0 30px rgba(255, 68, 136, 0.3);
+}
+
+.soul-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    min-height: 200px;
+}
+
+.soul {
+    width: 100px;
+    height: 100px;
+    background: #FF5646;
+    clip-path: polygon(50% 0%, 90% 30%, 90% 70%, 50% 100%, 10% 70%, 10% 30%);
+    transition: background 0.3s ease, transform 0.3s ease;
+    filter: drop-shadow(0 0 20px currentColor);
+    cursor: pointer;
+}
+
+.soul:hover {
+    transform: scale(1.1);
+}
+
+.soul-text {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    color: #ffd966;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.soul-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.soul-btn {
+    background: #2a2a3a;
+    border: 2px solid #4a4a6a;
+    color: white;
+    padding: 12px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #1a1a2a;
+    flex: 1 1 auto;
+    min-width: 140px;
+}
+
+.soul-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #1a1a2a;
+    border-color: #ff4488;
+}
+
+.soul-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* Сетка персонажей */
+.characters h2 {
+    font-size: 2rem;
+    margin: 40px 0 20px;
+    color: #b3a0ff;
+    text-shadow: 0 0 10px #8a6de9;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.character-card {
+    background: rgba(30, 30, 45, 0.8);
+    border: 2px solid #555;
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+    cursor: default;
+}
+
+.character-card:hover {
+    border-color: #ff4488;
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(255, 68, 136, 0.4);
+}
+
+.character-card h3 {
+    font-size: 1.5rem;
+    color: #ffd966;
+    margin-bottom: 10px;
+}
+
+.character-card p {
+    color: #ccc;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Подвал */
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    border-top: 1px solid #333;
+    color: #666;
+}
+
+/* Адаптация */
+@media (max-width: 600px) {
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .soul {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .soul-btn {
+        min-width: 100%;
+    }
+}
